@@ -18,7 +18,7 @@ public class Scuola {
 		int scelta;
 		
 		do {
-			System.out.println("\n---- GESTIONE SCUOLA/PALESTRA ----");
+			System.out.println("\n---- GESTIONE SCUOLA ----");
 			System.out.println("\n1. Inserisci nuovo studente");
 			System.out.println("2. Inserisci nuovo docente");
 			System.out.println("3. Inserisci nuovo socio del club");
@@ -44,23 +44,27 @@ public class Scuola {
 					System.out.print("Inserisci l'anno di nascita dello studente (devono avere tra 6 e 12 anni compresi): ");
 					nuovoStud.setAnnoNascita(inputNumeri.nextInt());
 					
-					System.out.print("Inserisci la classe dello studente (da 1 a 5): ");
-					nuovoStud.setClasse(inputNumeri.nextInt());
 					
-					System.out.print("Inserisci la sezione dello studente (A, B, C, D): ");
-					nuovoStud.setSezione(inputTesti.nextLine().toUpperCase().charAt(0));
-					
-					System.out.print("Inserisci l'anno di rilascio del certificato medico (non più vecchio di due anni): ");
-					nuovoStud.setAnnoCertificato(inputNumeri.nextInt());
-					
-					System.out.print("Inserisci il cognome del medico che ha rilasciato il certicato (almeno 2 caratteri): ");
-					nuovoStud.setMedico(inputTesti.nextLine());
-					
-					nuovoStud.setMatricola();
-					listaStudenti.add(nuovoStud);
-					System.out.println("\nStudente inserito correttamente.");
+					if (nuovoStud.getAnnoNascita() < 2014 || nuovoStud.getAnnoNascita() > 2020) {
+						break;
+					} else {
+						System.out.print("Inserisci la classe dello studente (da 1 a 5): ");
+						nuovoStud.setClasse(inputNumeri.nextInt());
+						
+						System.out.print("Inserisci la sezione dello studente (A, B, C, D): ");
+						nuovoStud.setSezione(inputTesti.nextLine().toUpperCase().charAt(0));
+						
+						System.out.print("Inserisci l'anno di rilascio del certificato medico (non più vecchio di due anni): ");
+						nuovoStud.setAnnoCertificato(inputNumeri.nextInt());
+						
+						System.out.print("Inserisci il cognome del medico che ha rilasciato il certicato (almeno 2 caratteri): ");
+						nuovoStud.setMedico(inputTesti.nextLine());
+						
+						nuovoStud.setMatricola();
+						listaStudenti.add(nuovoStud);
+						System.out.println("\nStudente inserito correttamente.");
+					}
 					break;
-					
 				case 2:
 					Docente nuovoDoc = new Docente();
 					
@@ -73,12 +77,16 @@ public class Scuola {
 					System.out.print("Inserisci l'anno di nascita del docente (devono avere tra 30 e 60 anni compresi): ");
 					nuovoDoc.setAnnoNascita(inputNumeri.nextInt());
 					
-					System.out.print("Inserisci la materia del docente (italiano, matematica, inglese, storia, geografia,\n scienze, musica, arte, educazione fisica, religione): ");
-					nuovoDoc.setMateria(inputTesti.nextLine());
-					
-					
-					listaDocenti.add(nuovoDoc);
-					System.out.println("\nDocente inserito correttamente.");
+					if (nuovoDoc.getAnnoNascita() < 1966 || nuovoDoc.getAnnoNascita() > 1996) {
+						break;
+					} else {
+						System.out.print("Inserisci la materia del docente (1 = italiano, 2 = matematica, 3 = inglese, 4 = storia, 5 = geografia,\n 6 = scienze, 7 = musica, 8 = arte, 9 = educazione fisica, 10 = religione): ");
+						nuovoDoc.setMateria(inputNumeri.nextInt());
+						
+						
+						listaDocenti.add(nuovoDoc);
+						System.out.println("\nDocente inserito correttamente.");
+					}
 					break;
 					
 				case 3:
@@ -165,5 +173,6 @@ public class Scuola {
 		}
 		
 	}
+	
 
 }

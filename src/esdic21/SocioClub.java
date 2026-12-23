@@ -60,7 +60,7 @@ public class SocioClub implements Certificato {
 	
 	public void setAnnoCertificato(int annoCertificato) {
 		// regola: accetta solo certificati non più vecchi di due anni
-		boolean ancora = false;
+		boolean ancora = true;
 		
 		do {
 			if (annoCertificato >= 2024 && annoCertificato <= 2026) {

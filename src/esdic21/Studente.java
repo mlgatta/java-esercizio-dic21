@@ -4,7 +4,7 @@ public class Studente extends Persona implements Certificato {
 	private int classe;
 	private char sezione;
 	private String matricola;
-	private int contatoreMatricola;
+	private static int contatoreMatricola;
 	private int annoCertificato;
 	private String medico;
 	
@@ -63,18 +63,11 @@ public class Studente extends Persona implements Certificato {
 	public void setAnnoNascita(int annoNascita) {
 		// regola: gli anni degli studenti sono compresi tra 6 e 12 (considerando i ripetenti)
 		
-		boolean ancora = true;
-		
-		do {
 			if (annoNascita >= 2014 && annoNascita <= 2020) {
 				this.annoNascita = annoNascita;
-				ancora = false;
 			} else {
 				System.out.println("Gli studenti devono avere tra 6 e 12 anni compresi.");
-				System.out.print("Inserisci l'anno di nascita: ");
-				annoNascita = inputNumeri.nextInt();
 			}
-		} while (ancora);
 	}
 	
 	public int getAnnoNascita() {
